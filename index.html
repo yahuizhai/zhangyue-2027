@@ -75,7 +75,7 @@ svg{display:block;}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
   background-size:180px 180px;
 }
-.progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:61;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#bd2b41,#f6d28a 55%,#fff1d6);pointer-events:none;}
+.progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:61;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#bd2b41,#f6d28a 55%,#fff1d6);pointer-events:none;transition:opacity .4s ease;}
 
 /* ---------- 顶部栏 ---------- */
 .topbar{
@@ -627,6 +627,67 @@ main{position:relative;z-index:2;}
 .whisper-dots i.on{background:var(--gold);box-shadow:0 0 8px rgba(246,210,138,.85);transform:scale(1.2);}
 .finale-foot{margin-top:32px;font-family:var(--kai);font-size:.9rem;letter-spacing:.13em;color:rgba(248,241,226,.54);}
 
+/* ---------- 压轴：全屏烟花 ---------- */
+html.grand-lock,html.grand-lock body{overflow:hidden;}
+.grand-veil{
+  position:fixed;inset:0;z-index:38;pointer-events:none;opacity:0;visibility:hidden;
+  background:radial-gradient(ellipse at 50% 42%,rgba(6,9,28,.46),rgba(2,4,12,.9) 78%),linear-gradient(180deg,rgba(2,4,12,.85),rgba(2,4,12,.93));
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  transition:opacity .75s ease,visibility 0s linear .75s;
+}
+body.grand-open .grand-veil{opacity:1;visibility:visible;transition:opacity .75s ease,visibility 0s;}
+body.grand-open .topbar{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s;}
+body.grand-open .progress{opacity:0;}
+.grand-finale{
+  position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;
+  padding:28px 20px;overflow-y:auto;overflow-x:hidden;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .55s ease,visibility 0s linear .55s;
+}
+body.grand-open .grand-finale{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .55s ease,visibility 0s;}
+.grand-inner{position:relative;z-index:2;width:100%;max-width:1040px;text-align:center;pointer-events:auto;}
+.grand-kicker{
+  display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px;
+  font-family:var(--latin),var(--serif);font-size:.72rem;letter-spacing:.34em;text-indent:.34em;color:rgba(246,210,138,.8);
+  opacity:0;transform:translateY(14px);transition:opacity .8s ease .2s,transform .8s var(--ease) .2s;
+}
+.grand-kicker::before,.grand-kicker::after{content:"";flex:0 0 28px;width:28px;height:1px;background:linear-gradient(90deg,transparent,rgba(246,210,138,.62));}
+.grand-kicker::after{transform:scaleX(-1);}
+.grand-title{
+  margin-top:18px;font-family:var(--serif);font-weight:700;font-size:clamp(3.2rem,9vw,7rem);line-height:1.16;letter-spacing:.06em;text-indent:.06em;
+  color:#fff8ea;text-shadow:0 8px 44px rgba(0,0,0,.72),0 0 70px rgba(246,210,138,.22);
+  opacity:0;transform:translateY(24px) scale(.97);transition:opacity .9s ease .38s,transform 1s var(--ease) .38s;
+}
+.grand-title .gold{
+  display:block;padding-bottom:.06em;
+  background:linear-gradient(100deg,#f9e3b8 0%,#fff8e7 20%,#e6af5a 42%,#fff1cf 58%,#d09a48 78%,#f9dfab 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold);
+  animation:goldShift 8s ease-in-out infinite;filter:drop-shadow(0 8px 30px rgba(246,210,138,.22));
+}
+.grand-sub{
+  margin-top:20px;font-family:var(--serif);font-size:clamp(.95rem,1.5vw,1.14rem);line-height:2;letter-spacing:.15em;color:rgba(251,243,231,.84);
+  text-shadow:0 2px 14px rgba(0,0,0,.62),0 1px 2px rgba(0,0,0,.5);
+  opacity:0;transform:translateY(14px);transition:opacity .8s ease .8s,transform .8s var(--ease) .8s;
+}
+.grand-actions{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:30px;
+  opacity:0;transform:translateY(12px);transition:opacity .7s ease .95s,transform .7s var(--ease) .95s;pointer-events:auto;
+}
+body.grand-open .grand-kicker,body.grand-open .grand-title,body.grand-open .grand-sub,body.grand-open .grand-actions{opacity:1;transform:none;}
+.grand-x{
+  position:absolute;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:5;display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,210,138,.3);background:rgba(8,11,28,.52);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:rgba(248,241,226,.84);pointer-events:auto;
+  transition:background .3s,border-color .3s,transform .35s var(--ease),color .3s;
+}
+.grand-x:hover{background:rgba(246,210,138,.14);border-color:rgba(246,210,138,.65);color:#fff3dd;transform:rotate(90deg);}
+.grand-x svg{width:16px;height:16px;}
+.grand-hint{
+  position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:3;transform:translateX(-50%);
+  width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none;
+  font-family:var(--serif);font-size:.72rem;line-height:1.7;letter-spacing:.16em;color:rgba(248,241,226,.6);text-shadow:0 2px 10px rgba(0,0,0,.75);
+}
+
 /* ---------- 页脚 / 提示 ---------- */
 .footer{position:relative;z-index:2;padding:34px 20px 46px;text-align:center;border-top:1px solid rgba(246,210,138,.1);background:linear-gradient(180deg,transparent,rgba(3,4,12,.55));}
 .footer p{font-family:var(--serif);font-size:.78rem;line-height:2.05;letter-spacing:.2em;color:rgba(248,241,226,.52);}
@@ -803,6 +864,15 @@ main{position:relative;z-index:2;}
   .whisper-text{font-size:1rem;line-height:1.85;min-height:3.7em;}
   .whisper-meta{font-size:.6rem;letter-spacing:.16em;}
   .finale-foot{margin-top:26px;font-size:.8rem;letter-spacing:.08em;}
+  .grand-finale{padding:86px 16px 76px;align-items:center;}
+  .grand-kicker{font-size:.56rem;letter-spacing:.16em;text-indent:.16em;gap:8px;}
+  .grand-kicker::before,.grand-kicker::after{flex-basis:14px;width:14px;}
+  .grand-title{font-size:clamp(2.95rem,14.6vw,4.6rem);margin-top:14px;}
+  .grand-sub{max-width:21em;margin:16px auto 0;font-size:.88rem;line-height:1.95;letter-spacing:.09em;}
+  .grand-actions{flex-direction:column;align-items:stretch;max-width:300px;margin:24px auto 0;gap:10px;}
+  .grand-actions .btn{width:100%;}
+  .grand-x{top:14px;right:14px;width:38px;height:38px;}
+  .grand-hint{bottom:16px;font-size:.64rem;line-height:1.6;letter-spacing:.08em;white-space:normal;}
   .footer{padding:28px 16px 38px;}
   .footer p{font-size:.7rem;letter-spacing:.13em;}
   .toast{bottom:18px;font-size:.8rem;padding:11px 18px;}
@@ -1204,8 +1274,8 @@ main{position:relative;z-index:2;}
       <p class="finale-sub reveal" style="--d:220ms">2027，请多指教。<br>新的一年，我还想站在你身边。</p>
       <div class="finale-actions reveal" style="--d:320ms">
         <button class="btn btn-gold" id="finaleFireBtn" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l1.9 5.9 5.9 1.9-5.9 1.9L12 18.1l-1.9-5.9L4.2 10.3l5.9-1.9L12 2.5z" fill="currentColor"/><circle cx="18.6" cy="17.6" r="1.3" fill="currentColor"/><circle cx="6.2" cy="18.4" r="1" fill="currentColor"/></svg>
-          <span class="btn-label">为张悦放一场烟花</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5H3.5v5M15.5 3.5h5v5M20.5 15.5v5h-5M3.5 15.5v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8l1.1 2.9L16 12l-2.9 1.1L12 16l-1.1-2.9L8 12l2.9-1.1L12 8z" fill="currentColor"/></svg>
+          <span class="btn-label">点亮全屏烟花</span>
         </button>
         <button class="btn btn-ghost" id="whisperBtn" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H9l-5 4V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1269,6 +1339,30 @@ main{position:relative;z-index:2;}
     <p class="intro-foot">Hello 2027 · A New Year Letter For You</p>
   </div>
 </div>
+
+<!-- ============ 压轴：全屏烟花 ============ -->
+<div class="grand-veil" id="grandVeil" aria-hidden="true"></div>
+<div class="grand-finale" id="grandFinale" role="dialog" aria-modal="true" aria-labelledby="grandTitle" aria-describedby="grandHint" aria-hidden="true">
+  <button class="grand-x" id="grandX" type="button" aria-label="收起全屏烟花">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <div class="grand-inner">
+    <p class="grand-kicker">FIREWORKS FOR ZHANG YUE · 2027</p>
+    <h2 class="grand-title" id="grandTitle">张悦，<span class="gold">新年快乐</span></h2>
+    <p class="grand-sub">愿新岁清欢，万事胜意；愿朝朝暮暮，身边有你。</p>
+    <div class="grand-actions">
+      <button class="btn btn-gold" id="grandCloseBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S4.2 15.6 4.2 9.7C4.2 6.7 6.4 4.6 9.2 4.6c1.7 0 3 .8 3.8 2.1.8-1.3 2.1-2.1 3.8-2.1 2.8 0 5 2.1 5 5.1 0 5.9-7.8 10.6-7.8 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span class="btn-label">收下祝福，回到贺卡</span>
+      </button>
+      <button class="btn btn-ghost" id="grandReplayBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 10.6 7M19 3v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="btn-label">再放一场</span>
+      </button>
+    </div>
+  </div>
+  <p class="grand-hint" id="grandHint">轻触画面，再添一朵烟花</p>
+</div>
 <script>
 (function () {
   'use strict';
@@ -1288,6 +1382,7 @@ main{position:relative;z-index:2;}
   let REDUCED = reduceMQ.matches;
   const isFine = window.matchMedia('(pointer: fine)').matches;
   const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  let grandOpen = false;
 
   /* 画布分辨率上限：手机/触屏降到 1.5 倍，减少像素填充压力 */
   function canvasDpr() {
@@ -1557,7 +1652,7 @@ main{position:relative;z-index:2;}
   }
 
   function addSpark(x, y, vx, vy, color, life, size, opts) {
-    if (sparks.length > (isSmallScreen() ? 720 : 1250)) return;
+    if (sparks.length > (grandOpen ? (isSmallScreen() ? 1100 : 1800) : (isSmallScreen() ? 720 : 1250))) return;
     opts = opts || {};
     sparks.push({
       x, y, px: x, py: y, vx, vy, color, life, max: life, size,
@@ -1583,7 +1678,7 @@ main{position:relative;z-index:2;}
       x0, y0, x, y, tx: x, ty: y, px: x0, py: y0, t: 0,
       dur: clamp(0.5 + distance / 1600, 0.62, 1.12) * rand(0.92, 1.06),
       curve: (fromLeft ? 1 : -1) * rand(18, 50),
-      heart: !!opts.heart, scale: opts.scale || 1
+      heart: !!opts.heart, willow: !!opts.willow, scale: opts.scale || 1, countScale: opts.countScale || 1
     });
     startFw();
   }
@@ -1593,12 +1688,19 @@ main{position:relative;z-index:2;}
     const palette = PALETTES[Math.floor(rand(0, PALETTES.length))];
     const small = isSmallScreen();
     const heart = !!opts.heart;
+    const willow = !!opts.willow;
     const scale = opts.scale || 1;
     const baseSpeed = (small ? 255 : 365) * scale;
-    const count = Math.round((heart ? (small ? 66 : 96) : (small ? 48 : 82)) * (opts.countScale || 1));
+    const count = Math.round((willow ? (small ? 58 : 92) : heart ? (small ? 66 : 96) : (small ? 48 : 82)) * (opts.countScale || 1));
 
     for (let i = 0; i < count; i++) {
-      if (heart) {
+      if (willow) {
+        /* 金色瀑布：更大、更慢、更久的金色星屑，像一整片光雨落下来 */
+        const gold = ['#ffe7b3', '#ffd27a', '#fff1d2', '#ffc76b', '#ffb35c'];
+        const ang = rand(0, Math.PI * 2);
+        const sp = baseSpeed * Math.pow(Math.random(), 0.5) * rand(0.64, 0.98);
+        addSpark(x, y, Math.cos(ang) * sp, Math.sin(ang) * sp, gold[Math.floor(Math.random() * gold.length)], rand(1.9, 3.2), rand(1.3, 2.5), { gravity: 24, drag: 1.32, flicker: Math.random() < 0.55 ? 1 : 0 });
+      } else if (heart) {
         const th = (i / count) * Math.PI * 2 + rand(-0.02, 0.02);
         const hx = 16 * Math.pow(Math.sin(th), 3) / 17;
         const hy = -(13 * Math.cos(th) - 5 * Math.cos(2 * th) - 2 * Math.cos(3 * th) - Math.cos(4 * th)) / 17;
@@ -1659,7 +1761,7 @@ main{position:relative;z-index:2;}
       r.py = ny;
       if (p >= 1) {
         rockets.splice(i, 1);
-        explode(r.tx, r.ty, { heart: r.heart, scale: r.scale });
+        explode(r.tx, r.ty, { heart: r.heart, willow: r.willow, scale: r.scale, countScale: r.countScale });
       }
     }
 
@@ -1752,7 +1854,6 @@ main{position:relative;z-index:2;}
   }
   $('#fireBtn').addEventListener('click', () => manualFire('normal'));
   $('#heroFireBtn').addEventListener('click', () => manualFire('normal'));
-  $('#finaleFireBtn').addEventListener('click', () => manualFire('grand'));
 
   /* 自动烟花：只在主视觉或终章位于视野中时绽放 */
   const heroEl = $('#hero');
@@ -1771,7 +1872,7 @@ main{position:relative;z-index:2;}
 
   /* 合并进背景动画的同一个 rAF 循环，省掉一整条空转的帧回调 */
   function ambientTick(now) {
-    if (!REDUCED && body.classList.contains('opened') && !document.hidden && (heroInView || finaleInView)) {
+    if (!REDUCED && body.classList.contains('opened') && !body.classList.contains('grand-open') && !document.hidden && (heroInView || finaleInView)) {
       if (!nextAuto) nextAuto = now + 900;
       if (now >= nextAuto) {
         const W = window.innerWidth, H = window.innerHeight;
@@ -1795,7 +1896,7 @@ main{position:relative;z-index:2;}
   /* 轻触画面放一朵烟花 */
   let lastTapFire = 0;
   document.addEventListener('click', (e) => {
-    if (!body.classList.contains('opened') || REDUCED) return;
+    if (!body.classList.contains('opened') || REDUCED || body.classList.contains('grand-open')) return;
     if (e.target.closest('button, a, .letter, .wish-card, .sky-panel, .fortune-stage, .topbar, .whisper, .toast, .intro, input, textarea, select')) return;
     if (!(heroInView || finaleInView)) return;
     const now = performance.now();
@@ -2585,6 +2686,136 @@ main{position:relative;z-index:2;}
     setTimeout(() => Music.chime('open'), 260);
     if (!ok) setTimeout(() => showToast('这个浏览器暂时无法播放背景音乐，祝福不受影响'), 2600);
     setTimeout(finishOpen, REDUCED ? 330 : 1780);
+  });
+
+  /* ============================================================
+     压轴：全屏烟花
+     ============================================================ */
+  const grandFinaleEl = $('#grandFinale');
+  const grandOpenBtn = $('#finaleFireBtn');
+  const grandCloseBtn = $('#grandCloseBtn');
+  const grandReplayBtn = $('#grandReplayBtn');
+  const grandXBtn = $('#grandX');
+  const topbarEl = $('.topbar');
+  const grandFocusables = [grandCloseBtn, grandReplayBtn, grandXBtn].filter(Boolean);
+  let grandTimers = [], grandLastFocus = null, grandLastTap = 0;
+
+  function clearGrandTimers() {
+    grandTimers.forEach((id) => clearTimeout(id));
+    grandTimers = [];
+  }
+
+  function playGrandShow() {
+    if (!grandOpen) return;
+    clearGrandTimers();
+    rockets.length = 0;
+    sparks.length = 0;
+    if (REDUCED) return;
+    const W = window.innerWidth, H = window.innerHeight;
+    const small = W < 680;
+    const at = (delay, xr, yr, opts) => {
+      grandTimers.push(setTimeout(() => {
+        if (!grandOpen) return;
+        launchRocket(W * xr + rand(-W * 0.025, W * 0.025), H * yr, opts || {});
+      }, delay));
+    };
+    /* 第一幕：左右开场 + 居中心形 */
+    at(80, 0.16, 0.3);
+    at(360, 0.84, 0.28);
+    at(760, 0.5, 0.32, { heart: true, scale: small ? 1.12 : 1.28, countScale: small ? 1.15 : 1.3 });
+    /* 第二幕：左右夹击 + 高空牡丹 */
+    at(1450, 0.28, 0.42, { countScale: 1.08 });
+    at(1580, 0.72, 0.4, { countScale: 1.08 });
+    at(1800, 0.5, 0.2, { scale: 1.08 });
+    /* 第三幕：金色瀑布 + 心形 */
+    at(2800, 0.2, 0.28, { willow: true, countScale: 1.05 });
+    at(3050, 0.8, 0.27, { willow: true, countScale: 1.05 });
+    at(2320, 0.5, 0.5, { willow: true, scale: 1.12, countScale: 1.1 });
+    at(3460, 0.5, 0.28, { heart: true, scale: 1.18 });
+    /* 第四幕：铺满整片天空 */
+    at(4600, 0.12, 0.42, { scale: 1.05 });
+    at(4740, 0.37, 0.28);
+    at(4880, 0.63, 0.27);
+    at(5020, 0.88, 0.4, { scale: 1.05 });
+    at(4100, 0.5, 0.5, { willow: true, scale: 1.16, countScale: 1.12 });
+    at(5450, 0.5, 0.4, { heart: true, scale: small ? 1.12 : 1.3, countScale: small ? 1.15 : 1.32 });
+    /* 第五幕：光雨 + 全宽收束 */
+    at(6500, 0.28, 0.24, { willow: true });
+    at(6720, 0.72, 0.24, { willow: true });
+    at(6060, 0.24, 0.5, { willow: true, scale: 1.05 });
+    at(6220, 0.76, 0.5, { willow: true, scale: 1.05 });
+    at(7450, 0.14, 0.3, { countScale: 1.12 });
+    at(7580, 0.5, 0.2, { heart: true, scale: 1.24, countScale: 1.22 });
+    at(7720, 0.86, 0.3, { countScale: 1.12 });
+    at(8600, 0.34, 0.38, { willow: true, countScale: 1.08 });
+    at(8840, 0.66, 0.38, { willow: true, countScale: 1.08 });
+    at(9080, 0.5, 0.5, { willow: true, scale: 1.2, countScale: 1.15 });
+    /* 终幕：最大的一颗心 */
+    at(9650, 0.5, 0.33, { heart: true, scale: small ? 1.16 : 1.36, countScale: small ? 1.2 : 1.38 });
+    Music.chime('open');
+  }
+
+  function openGrandShow() {
+    if (grandOpen) return;
+    grandOpen = true;
+    grandLastFocus = document.activeElement;
+    grandFinaleEl.setAttribute('aria-hidden', 'false');
+    body.classList.add('grand-open');
+    htmlEl.classList.add('grand-lock');
+    grandFinaleEl.scrollTop = 0;
+    [topbarEl, mainEl, footerEl].forEach((el) => { if (el) el.setAttribute('inert', ''); });
+    playGrandShow();
+    setTimeout(() => {
+      if (grandOpen && grandCloseBtn) grandCloseBtn.focus({ preventScroll: true });
+    }, 700);
+  }
+
+  function closeGrandShow() {
+    if (!grandOpen) return;
+    grandOpen = false;
+    clearGrandTimers();
+    grandFinaleEl.setAttribute('aria-hidden', 'true');
+    body.classList.remove('grand-open');
+    htmlEl.classList.remove('grand-lock');
+    [topbarEl, mainEl, footerEl].forEach((el) => { if (el) el.removeAttribute('inert'); });
+    if (grandLastFocus && typeof grandLastFocus.focus === 'function') {
+      try { grandLastFocus.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+    }
+    grandLastFocus = null;
+  }
+
+  if (grandOpenBtn) grandOpenBtn.addEventListener('click', openGrandShow);
+  if (grandCloseBtn) grandCloseBtn.addEventListener('click', closeGrandShow);
+  if (grandXBtn) grandXBtn.addEventListener('click', closeGrandShow);
+  if (grandReplayBtn) grandReplayBtn.addEventListener('click', () => { if (grandOpen) playGrandShow(); });
+
+  /* 在全屏烟花里轻触空白处，再添一朵 */
+  if (grandFinaleEl) {
+    grandFinaleEl.addEventListener('click', (e) => {
+      if (!grandOpen || REDUCED) return;
+      if (e.target.closest('button')) return;
+      const now = performance.now();
+      if (now - grandLastTap < 150) return;
+      grandLastTap = now;
+      launchRocket(e.clientX, e.clientY, { scale: 1.05 });
+    });
+  }
+
+  /* Esc 收起；Tab 只在弹层内循环 */
+  document.addEventListener('keydown', (e) => {
+    if (!grandOpen) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeGrandShow();
+      return;
+    }
+    if (e.key !== 'Tab' || !grandFocusables.length) return;
+    e.preventDefault();
+    const current = grandFocusables.indexOf(document.activeElement);
+    const next = e.shiftKey
+      ? (current <= 0 ? grandFocusables.length - 1 : current - 1)
+      : (current < 0 || current >= grandFocusables.length - 1 ? 0 : current + 1);
+    grandFocusables[next].focus();
   });
 
   /* ============================================================
